@@ -1,0 +1,544 @@
+{
+  "01_uk_vat.pdf": {
+    "vendor_name": "Harbour Lane Print Co. Ltd",
+    "vendor_tax_id": "GB 123 4567 89",
+    "invoice_number": "HLP-2026-0142",
+    "invoice_date": "2026-03-14",
+    "due_date": "2026-04-13",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "A5 flyers, 350gsm silk, double-sided",
+        "quantity": 2000,
+        "unit_price": 0.085,
+        "amount": 170.0
+      },
+      {
+        "description": "Business cards, 400gsm matt",
+        "quantity": 500,
+        "unit_price": 0.12,
+        "amount": 60.0
+      },
+      {
+        "description": "Roller banner 850 x 2000 mm",
+        "quantity": 2,
+        "unit_price": 64.5,
+        "amount": 129.0
+      },
+      {
+        "description": "Design and artwork setup (hours)",
+        "quantity": 3,
+        "unit_price": 45.0,
+        "amount": 135.0
+      }
+    ],
+    "subtotal": 494.0,
+    "discount": 0.0,
+    "tax_rate": 20,
+    "tax_amount": 98.8,
+    "total": 592.8,
+    "status": "ok"
+  },
+  "02_us_sales_tax.pdf": {
+    "vendor_name": "Lone Mesa Office Supply LLC",
+    "vendor_tax_id": null,
+    "invoice_number": "LM-58213",
+    "invoice_date": "2026-03-09",
+    "due_date": "2026-04-08",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Copy paper, letter, 10-ream case",
+        "quantity": 6,
+        "unit_price": 54.99,
+        "amount": 329.94
+      },
+      {
+        "description": "Black toner cartridge, high yield",
+        "quantity": 4,
+        "unit_price": 89.5,
+        "amount": 358.0
+      },
+      {
+        "description": "Ergonomic mesh office chair",
+        "quantity": 2,
+        "unit_price": 249.0,
+        "amount": 498.0
+      },
+      {
+        "description": "Desk organizer set, bamboo",
+        "quantity": 5,
+        "unit_price": 18.75,
+        "amount": 93.75
+      },
+      {
+        "description": "Delivery and setup",
+        "quantity": 1,
+        "unit_price": 45.0,
+        "amount": 45.0
+      }
+    ],
+    "subtotal": 1324.69,
+    "discount": 0.0,
+    "tax_rate": 8.25,
+    "tax_amount": 109.29,
+    "total": 1433.98,
+    "status": "ok"
+  },
+  "03_de_mwst.pdf": {
+    "vendor_name": "Nordlicht Werkstatt GmbH",
+    "vendor_tax_id": "DE123456789",
+    "invoice_number": "RE-2026-0317",
+    "invoice_date": "2026-02-03",
+    "due_date": "2026-02-17",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Montage Regalsystem Lager",
+        "quantity": 2.5,
+        "unit_price": 68.0,
+        "amount": 170.0
+      },
+      {
+        "description": "Stahlregal 2000 x 1000 mm",
+        "quantity": 4,
+        "unit_price": 289.9,
+        "amount": 1159.6
+      },
+      {
+        "description": "Fachboden verzinkt",
+        "quantity": 12,
+        "unit_price": 24.5,
+        "amount": 294.0
+      },
+      {
+        "description": "Anfahrtspauschale",
+        "quantity": 1,
+        "unit_price": 35.0,
+        "amount": 35.0
+      }
+    ],
+    "subtotal": 1658.6,
+    "discount": 0.0,
+    "tax_rate": 19,
+    "tax_amount": 315.13,
+    "total": 1973.73,
+    "status": "ok"
+  },
+  "04_in_gst.pdf": {
+    "vendor_name": "Sahyadri Office Systems Pvt. Ltd.",
+    "vendor_tax_id": "27ABCDE1234F1Z5",
+    "invoice_number": "SOS/2025-26/0891",
+    "invoice_date": "2026-01-05",
+    "due_date": "2026-02-04",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Modular workstation, 2-seater",
+        "quantity": 4,
+        "unit_price": 18500.0,
+        "amount": 74000.0
+      },
+      {
+        "description": "Mid-back office chair",
+        "quantity": 8,
+        "unit_price": 6250.0,
+        "amount": 50000.0
+      },
+      {
+        "description": "Steel storage cabinet, 4-shelf",
+        "quantity": 2,
+        "unit_price": 12800.0,
+        "amount": 25600.0
+      },
+      {
+        "description": "Installation charges",
+        "quantity": 1,
+        "unit_price": 3500.0,
+        "amount": 3500.0
+      }
+    ],
+    "subtotal": 153100.0,
+    "discount": 0.0,
+    "tax_rate": 18,
+    "tax_amount": 27558.0,
+    "total": 180658.0,
+    "status": "ok"
+  },
+  "05_au_multipage.pdf": {
+    "vendor_name": "Cobalt Ridge Electrical Wholesale Pty Ltd",
+    "vendor_tax_id": "12 345 678 901",
+    "invoice_number": "CR-104877",
+    "invoice_date": "2026-02-12",
+    "due_date": "2026-03-14",
+    "currency": "AUD",
+    "line_items": [
+      {
+        "description": "Twin & earth cable 2.5mm, 100 m roll",
+        "quantity": 6,
+        "unit_price": 189.0,
+        "amount": 1134.0
+      },
+      {
+        "description": "Twin & earth cable 1.5mm, 100 m roll",
+        "quantity": 4,
+        "unit_price": 139.0,
+        "amount": 556.0
+      },
+      {
+        "description": "Building wire 6mm, 100 m roll",
+        "quantity": 2,
+        "unit_price": 248.5,
+        "amount": 497.0
+      },
+      {
+        "description": "Rigid conduit 20mm, 4 m length",
+        "quantity": 40,
+        "unit_price": 6.4,
+        "amount": 256.0
+      },
+      {
+        "description": "Rigid conduit 25mm, 4 m length",
+        "quantity": 25,
+        "unit_price": 8.9,
+        "amount": 222.5
+      },
+      {
+        "description": "Flexible conduit 20mm, 25 m coil",
+        "quantity": 3,
+        "unit_price": 32.75,
+        "amount": 98.25
+      },
+      {
+        "description": "Conduit saddles 20mm, pack of 50",
+        "quantity": 6,
+        "unit_price": 11.2,
+        "amount": 67.2
+      },
+      {
+        "description": "Double power point, white",
+        "quantity": 48,
+        "unit_price": 12.75,
+        "amount": 612.0
+      },
+      {
+        "description": "Single power point, white",
+        "quantity": 20,
+        "unit_price": 9.8,
+        "amount": 196.0
+      },
+      {
+        "description": "Weatherproof double power point",
+        "quantity": 6,
+        "unit_price": 38.6,
+        "amount": 231.6
+      },
+      {
+        "description": "USB-C double power point",
+        "quantity": 12,
+        "unit_price": 44.9,
+        "amount": 538.8
+      },
+      {
+        "description": "Light switch, 1 gang",
+        "quantity": 30,
+        "unit_price": 7.15,
+        "amount": 214.5
+      },
+      {
+        "description": "Light switch, 2 gang",
+        "quantity": 18,
+        "unit_price": 9.6,
+        "amount": 172.8
+      },
+      {
+        "description": "Light switch, 3 gang",
+        "quantity": 6,
+        "unit_price": 12.4,
+        "amount": 74.4
+      },
+      {
+        "description": "Dimmer switch, LED compatible",
+        "quantity": 8,
+        "unit_price": 39.95,
+        "amount": 319.6
+      },
+      {
+        "description": "LED downlight 10W, warm white",
+        "quantity": 60,
+        "unit_price": 18.5,
+        "amount": 1110.0
+      },
+      {
+        "description": "LED downlight 13W, cool white",
+        "quantity": 24,
+        "unit_price": 21.2,
+        "amount": 508.8
+      },
+      {
+        "description": "LED batten 1200mm, 40W",
+        "quantity": 16,
+        "unit_price": 54.3,
+        "amount": 868.8
+      },
+      {
+        "description": "LED panel 600 x 600mm",
+        "quantity": 10,
+        "unit_price": 86.0,
+        "amount": 860.0
+      },
+      {
+        "description": "Exit sign, LED maintained",
+        "quantity": 4,
+        "unit_price": 118.0,
+        "amount": 472.0
+      },
+      {
+        "description": "Emergency light, recessed",
+        "quantity": 8,
+        "unit_price": 92.4,
+        "amount": 739.2
+      },
+      {
+        "description": "Smoke alarm 240V, interconnectable",
+        "quantity": 9,
+        "unit_price": 46.8,
+        "amount": 421.2
+      },
+      {
+        "description": "Exhaust fan 250mm, ducted",
+        "quantity": 5,
+        "unit_price": 72.4,
+        "amount": 362.0
+      },
+      {
+        "description": "Ceiling fan 1300mm, white",
+        "quantity": 3,
+        "unit_price": 189.0,
+        "amount": 567.0
+      },
+      {
+        "description": "RCD safety switch 40A",
+        "quantity": 6,
+        "unit_price": 64.0,
+        "amount": 384.0
+      },
+      {
+        "description": "Circuit breaker 16A, 1 pole",
+        "quantity": 14,
+        "unit_price": 14.3,
+        "amount": 200.2
+      },
+      {
+        "description": "Circuit breaker 20A, 1 pole",
+        "quantity": 10,
+        "unit_price": 14.3,
+        "amount": 143.0
+      },
+      {
+        "description": "Circuit breaker 32A, 3 pole",
+        "quantity": 2,
+        "unit_price": 58.9,
+        "amount": 117.8
+      },
+      {
+        "description": "Main switch 63A, 3 pole",
+        "quantity": 1,
+        "unit_price": 46.2,
+        "amount": 46.2
+      },
+      {
+        "description": "Distribution board, 36 pole",
+        "quantity": 1,
+        "unit_price": 312.0,
+        "amount": 312.0
+      },
+      {
+        "description": "Junction box, IP66",
+        "quantity": 15,
+        "unit_price": 11.45,
+        "amount": 171.75
+      },
+      {
+        "description": "Cable ties 300mm, pack of 100",
+        "quantity": 10,
+        "unit_price": 8.2,
+        "amount": 82.0
+      },
+      {
+        "description": "Insulation tape, assorted 10 pack",
+        "quantity": 5,
+        "unit_price": 9.95,
+        "amount": 49.75
+      },
+      {
+        "description": "Wall plate, blank",
+        "quantity": 12,
+        "unit_price": 3.9,
+        "amount": 46.8
+      },
+      {
+        "description": "Data outlet, Cat6, single",
+        "quantity": 20,
+        "unit_price": 14.6,
+        "amount": 292.0
+      },
+      {
+        "description": "Cat6 cable, 305 m box",
+        "quantity": 2,
+        "unit_price": 265.0,
+        "amount": 530.0
+      },
+      {
+        "description": "Patch lead Cat6, 2 m",
+        "quantity": 20,
+        "unit_price": 4.75,
+        "amount": 95.0
+      },
+      {
+        "description": "Earth stake, 1.2 m copper",
+        "quantity": 2,
+        "unit_price": 27.8,
+        "amount": 55.6
+      },
+      {
+        "description": "Cable lugs 16mm, pack of 10",
+        "quantity": 3,
+        "unit_price": 13.4,
+        "amount": 40.2
+      },
+      {
+        "description": "Delivery to site, Geelong metro",
+        "quantity": 1,
+        "unit_price": 65.0,
+        "amount": 65.0
+      }
+    ],
+    "subtotal": 13730.95,
+    "discount": 0.0,
+    "tax_rate": 10,
+    "tax_amount": 1373.1,
+    "total": 15104.05,
+    "status": "ok"
+  },
+  "06_ca_discount.pdf": {
+    "vendor_name": "Maple Hollow Coffee Roasters Inc.",
+    "vendor_tax_id": "123456789 RT0001",
+    "invoice_number": "MH-2026-077",
+    "invoice_date": "2026-02-20",
+    "due_date": "2026-03-22",
+    "currency": "CAD",
+    "line_items": [
+      {
+        "description": "House blend whole bean, 5 lb bag",
+        "quantity": 12,
+        "unit_price": 62.0,
+        "amount": 744.0
+      },
+      {
+        "description": "Single origin Ethiopia, 5 lb bag",
+        "quantity": 6,
+        "unit_price": 78.5,
+        "amount": 471.0
+      },
+      {
+        "description": "Decaf Colombia, 2 lb bag",
+        "quantity": 8,
+        "unit_price": 31.25,
+        "amount": 250.0
+      },
+      {
+        "description": "Paper cups 12 oz, case of 1000",
+        "quantity": 3,
+        "unit_price": 95.0,
+        "amount": 285.0
+      },
+      {
+        "description": "Espresso machine descaling kit",
+        "quantity": 2,
+        "unit_price": 24.99,
+        "amount": 49.98
+      }
+    ],
+    "subtotal": 1799.98,
+    "discount": 180.0,
+    "tax_rate": 5,
+    "tax_amount": 81.0,
+    "total": 1700.98,
+    "status": "ok"
+  },
+  "07_uk_arithmetic_error.pdf": {
+    "vendor_name": "Thistle & Pine Cleaning Services Ltd",
+    "vendor_tax_id": "GB 987 6543 21",
+    "invoice_number": "INV-3381",
+    "invoice_date": "2026-02-28",
+    "due_date": "2026-03-14",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Office cleaning, February (20 visits)",
+        "quantity": 20,
+        "unit_price": 42.0,
+        "amount": 840.0
+      },
+      {
+        "description": "Window cleaning, external",
+        "quantity": 1,
+        "unit_price": 180.0,
+        "amount": 180.0
+      },
+      {
+        "description": "Carpet deep clean, meeting rooms",
+        "quantity": 2,
+        "unit_price": 95.0,
+        "amount": 190.0
+      },
+      {
+        "description": "Consumables and supplies",
+        "quantity": 1,
+        "unit_price": 30.0,
+        "amount": 30.0
+      }
+    ],
+    "subtotal": 1300.0,
+    "discount": 0.0,
+    "tax_rate": 20,
+    "tax_amount": 260.0,
+    "total": 1560.0,
+    "status": "needs_review"
+  },
+  "08_nz_missing_date.pdf": {
+    "vendor_name": "Orchard Byte Web Services Ltd",
+    "vendor_tax_id": "123-456-789",
+    "invoice_number": "OB-0219",
+    "invoice_date": null,
+    "due_date": null,
+    "currency": "NZD",
+    "line_items": [
+      {
+        "description": "Website hosting, 12 months",
+        "quantity": 1,
+        "unit_price": 360.0,
+        "amount": 360.0
+      },
+      {
+        "description": "SSL certificate renewal",
+        "quantity": 1,
+        "unit_price": 89.0,
+        "amount": 89.0
+      },
+      {
+        "description": "Content updates (hours)",
+        "quantity": 4.5,
+        "unit_price": 85.0,
+        "amount": 382.5
+      }
+    ],
+    "subtotal": 831.5,
+    "discount": 0.0,
+    "tax_rate": 15,
+    "tax_amount": 124.73,
+    "total": 956.23,
+    "status": "needs_review"
+  }
+}

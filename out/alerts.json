@@ -1,0 +1,8 @@
+[
+  {
+    "text": "🧾 Invoice needs a look: 07_uk_arithmetic_error.pdf\nThistle & Pine Cleaning Services Ltd · INV-3381 · GBP 1560\nline items add up to 1240.00, but the subtotal is 1300.00"
+  },
+  {
+    "text": "🧾 Invoice needs a look: 08_nz_missing_date.pdf\nOrchard Byte Web Services Ltd · OB-0219 · NZD 956.23\nmissing invoice_date"
+  }
+]

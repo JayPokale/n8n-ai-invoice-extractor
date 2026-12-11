@@ -1,0 +1,490 @@
+{
+  "name": "AI invoice extraction",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI invoice extraction\nEach PDF invoice is read, its fields and every line item are extracted by AI into a fixed schema, and **plain code checks the maths**: line items against the subtotal, subtotal − discount + tax against the total, dates and currency. Anything that doesn't add up is marked **needs_review** and alerts accounts. The AI copies what's printed and never corrects it.",
+        "width": 560,
+        "height": 240,
+        "color": 4
+      },
+      "name": "Note: how it works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -380
+      ],
+      "id": "note-how-it-works"
+    },
+    {
+      "parameters": {
+        "content": "## Connect your invoices\nReplace **New invoice** with a Gmail or Outlook trigger (attachments), a Google Drive or Dropbox *new file* trigger, or an n8n Form with a file field. Map the file to `data`.\n\nSend the rows to Google Sheets, Airtable, Xero or QuickBooks instead of (or as well as) the table.",
+        "width": 520,
+        "height": 240,
+        "color": 5
+      },
+      "name": "Note: connect your source",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -380
+      ],
+      "id": "note-connect-your-source"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "invoice-in",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "New invoice",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "new-invoice",
+      "webhookId": "invoice-in"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "name": "Read PDF text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "read-pdf-text"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert_webhook_url",
+              "name": "alert_webhook_url",
+              "value": "http://127.0.0.1:8788/slack",
+              "type": "string"
+            },
+            {
+              "id": "file",
+              "name": "file",
+              "value": "={{ $('New invoice').item.binary.data.fileName }}",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "name": "text",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "id": "settings"
+    },
+    {
+      "parameters": {
+        "text": "=Extract the data from the invoice below.\n\nRules:\n- Copy what is printed. Never correct, recalculate or fill in values, even if the arithmetic looks wrong.\n- Use an empty string for a text field that is not printed on the invoice. Do not work out a missing date from payment terms.\n- vendor_* fields describe the business that issued the invoice, not the customer.\n- vendor_tax_id: the vendor's VAT / GST / ABN / sales-tax registration number as printed but without its label (\"GB 123 4567 89\", not \"VAT Reg. No. GB 123 4567 89\"), or empty.\n- Dates as YYYY-MM-DD. Read day/month order the way the invoice's country writes dates (03/09/2026 on a US invoice is 2026-03-09; 12/02/2026 on a UK or Australian invoice is 2026-02-12).\n- currency: ISO 4217 code (GBP, USD, EUR, INR, ...). Work out which dollar from the vendor's country.\n- Numbers use a dot as decimal separator and no thousands separators or symbols (German \"1.234,56\" -> 1234.56; Indian \"1,23,456.00\" -> 123456.00).\n- line_items: every billable line, in order, across all pages. description is the item text exactly as printed, without values that have their own column (item codes, HSN/SAC codes, units).\n- subtotal: the printed total before discount and tax.\n- discount: total discount as a positive number, 0 if there is none.\n- tax_rate: total tax percentage (20 for 20%). If tax is split (e.g. CGST 9% + SGST 9%), add the parts; tax_amount is then the sum of the parts.\n\nInvoice text (from the PDF):\n<<<\n{{ $('Settings').item.json.text }}\n>>>",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vendor_name\": {\n      \"type\": \"string\"\n    },\n    \"vendor_tax_id\": {\n      \"type\": \"string\",\n      \"description\": \"As printed without its label; empty if not printed\"\n    },\n    \"invoice_number\": {\n      \"type\": \"string\"\n    },\n    \"invoice_date\": {\n      \"type\": \"string\",\n      \"description\": \"YYYY-MM-DD; empty if not printed\"\n    },\n    \"due_date\": {\n      \"type\": \"string\",\n      \"description\": \"YYYY-MM-DD; empty if not printed\"\n    },\n    \"currency\": {\n      \"type\": \"string\",\n      \"description\": \"ISO 4217 code\"\n    },\n    \"line_items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"description\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          },\n          \"unit_price\": {\n            \"type\": \"number\"\n          },\n          \"amount\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"description\",\n          \"quantity\",\n          \"unit_price\",\n          \"amount\"\n        ]\n      }\n    },\n    \"subtotal\": {\n      \"type\": \"number\"\n    },\n    \"discount\": {\n      \"type\": \"number\"\n    },\n    \"tax_rate\": {\n      \"type\": \"number\"\n    },\n    \"tax_amount\": {\n      \"type\": \"number\"\n    },\n    \"total\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"vendor_name\",\n    \"vendor_tax_id\",\n    \"invoice_number\",\n    \"invoice_date\",\n    \"due_date\",\n    \"currency\",\n    \"line_items\",\n    \"subtotal\",\n    \"discount\",\n    \"tax_rate\",\n    \"tax_amount\",\n    \"total\"\n  ]\n}",
+        "options": {}
+      },
+      "name": "AI extract",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "ai-extract",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-5-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "temperature": 0,
+          "maxRetries": 1,
+          "timeout": 180000
+        }
+      },
+      "name": "AI model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        660,
+        220
+      ],
+      "id": "ai-model",
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// The same checks as validate.py: plain code, no AI. An empty list means the invoice passed.\nconst s = $('Settings').item.json;\nconst ai = $json.output;\nconst ISO = new Set(`AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD\nCAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD\nGNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT\nLAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR\nNZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP\nSTN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XCG\nXOF XPF YER ZAR ZMW ZWG`.split(/\\s+/));\nconst TOL = 0.01;\nconst num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);\nconst close = (a, b, t = TOL) => Math.abs(a - b) <= t + 1e-9;\nconst blank = (v) => (v === undefined || v === null || String(v).trim() === '' ? null : v);\n\nconst inv = {\n  vendor_name: blank(ai.vendor_name), vendor_tax_id: blank(ai.vendor_tax_id), invoice_number: blank(ai.invoice_number),\n  invoice_date: blank(ai.invoice_date), due_date: blank(ai.due_date), currency: blank(ai.currency),\n  subtotal: ai.subtotal, discount: ai.discount, tax_rate: ai.tax_rate, tax_amount: ai.tax_amount, total: ai.total,\n  line_items: (ai.line_items || []).map((i) => ({ description: i.description, quantity: i.quantity, unit_price: i.unit_price, amount: i.amount })),\n};\nconst issues = ['vendor_name', 'invoice_number', 'invoice_date', 'currency', 'subtotal', 'total']\n  .filter((f) => inv[f] === null || inv[f] === undefined || inv[f] === '').map((f) => `missing ${f}`);\nconst dates = {};\nfor (const f of ['invoice_date', 'due_date']) {\n  const v = inv[f];\n  if (v === null) continue;\n  const d = /^\\d{4}-\\d{2}-\\d{2}$/.test(v) ? new Date(v + 'T00:00:00Z') : null;\n  if (!d || isNaN(d) || d.toISOString().slice(0, 10) !== v) issues.push(`${f} is not a valid YYYY-MM-DD date: '${v}'`);\n  else dates[f] = d;\n}\nif (dates.invoice_date && dates.due_date && dates.due_date < dates.invoice_date) issues.push('due_date is before invoice_date');\nif (inv.currency !== null && !ISO.has(inv.currency)) issues.push(`currency '${inv.currency}' is not an ISO 4217 code`);\nif (!inv.line_items.length) issues.push('no line items');\nconst amounts = [];\ninv.line_items.forEach((it, k) => {\n  const n = k + 1, q = num(it.quantity), p = num(it.unit_price), a = num(it.amount);\n  if (a === null) { issues.push(`line ${n}: amount is not a number`); return; }\n  amounts.push(a);\n  if (q !== null && p !== null && !close(q * p, a, Math.max(TOL, Math.abs(q) * 0.005)))\n    issues.push(`line ${n}: ${q} x ${p} = ${(q * p).toFixed(2)}, but the amount is ${a.toFixed(2)}`);\n});\nconst v = {};\nfor (const f of ['subtotal', 'discount', 'tax_amount', 'total']) {\n  const raw = inv[f];\n  if (raw === null || raw === undefined) v[f] = ['discount', 'tax_amount'].includes(f) ? 0 : null;\n  else if (num(raw) === null) { issues.push(`${f} is not a number: ${JSON.stringify(raw)}`); v[f] = null; }\n  else v[f] = num(raw);\n}\nconst sum = amounts.reduce((x, y) => x + y, 0);\nif (v.subtotal !== null && inv.line_items.length && amounts.length === inv.line_items.length && !close(sum, v.subtotal))\n  issues.push(`line items add up to ${sum.toFixed(2)}, but the subtotal is ${v.subtotal.toFixed(2)}`);\nif (![v.subtotal, v.discount, v.tax_amount, v.total].includes(null) && !close(v.subtotal - v.discount + v.tax_amount, v.total))\n  issues.push(`subtotal - discount + tax = ${(v.subtotal - v.discount + v.tax_amount).toFixed(2)}, but the total is ${v.total.toFixed(2)}`);\n\n// One flat row: the table stores the list fields as text\nreturn { json: { file: s.file, status: issues.length ? 'needs_review' : 'ok', issues: issues.join('; '),\n  ...inv, line_items: JSON.stringify(inv.line_items) } };"
+      },
+      "name": "Check the numbers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        -100
+      ],
+      "id": "check-the-numbers"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "file",
+              "name": "file",
+              "value": "={{ $('Settings').item.json.file }}",
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "value": "needs_review",
+              "type": "string"
+            },
+            {
+              "id": "issues",
+              "name": "issues",
+              "value": "extraction failed: the AI step did not return a result",
+              "type": "string"
+            },
+            {
+              "id": "vendor_name",
+              "name": "vendor_name",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "vendor_tax_id",
+              "name": "vendor_tax_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "invoice_number",
+              "name": "invoice_number",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "invoice_date",
+              "name": "invoice_date",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "due_date",
+              "name": "due_date",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "currency",
+              "name": "currency",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "subtotal",
+              "name": "subtotal",
+              "value": null,
+              "type": "number"
+            },
+            {
+              "id": "discount",
+              "name": "discount",
+              "value": null,
+              "type": "number"
+            },
+            {
+              "id": "tax_rate",
+              "name": "tax_rate",
+              "value": null,
+              "type": "number"
+            },
+            {
+              "id": "tax_amount",
+              "name": "tax_amount",
+              "value": null,
+              "type": "number"
+            },
+            {
+              "id": "total",
+              "name": "total",
+              "value": null,
+              "type": "number"
+            },
+            {
+              "id": "line_items",
+              "name": "line_items",
+              "value": "[]",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Needs review (AI failed)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        980,
+        140
+      ],
+      "id": "needs-review-ai-failed"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoices"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Log invoice",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "log-invoice"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { file: $json.file, status: $json.status, issues: $json.issues ? $json.issues.split('; ') : [], vendor_name: $json.vendor_name, vendor_tax_id: $json.vendor_tax_id || null, invoice_number: $json.invoice_number, invoice_date: $json.invoice_date || null, due_date: $json.due_date || null, currency: $json.currency, subtotal: $json.subtotal, discount: $json.discount, tax_rate: $json.tax_rate, tax_amount: $json.tax_amount, total: $json.total, line_items: JSON.parse($json.line_items || '[]') } }}",
+        "options": {}
+      },
+      "name": "Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1420,
+        0
+      ],
+      "id": "reply"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "review",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Needs review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1640,
+        0
+      ],
+      "id": "needs-review"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').item.json.alert_webhook_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { text: `🧾 Invoice needs a look: ${$json.file}\\n${$json.vendor_name || 'unknown vendor'} · ${$json.invoice_number || 'no number'} · ${$json.currency || ''} ${$json.total ?? ''}\\n${$json.issues}` } }}",
+        "options": {}
+      },
+      "name": "Alert accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1860,
+        -80
+      ],
+      "id": "alert-accounts",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "New invoice": {
+      "main": [
+        [
+          {
+            "node": "Read PDF text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PDF text": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "AI extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI extract",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI extract": {
+      "main": [
+        [
+          {
+            "node": "Check the numbers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs review (AI failed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the numbers": {
+      "main": [
+        [
+          {
+            "node": "Log invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs review (AI failed)": {
+      "main": [
+        [
+          {
+            "node": "Log invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log invoice": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply": {
+      "main": [
+        [
+          {
+            "node": "Needs review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs review?": {
+      "main": [
+        [
+          {
+            "node": "Alert accounts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London"
+  }
+}
